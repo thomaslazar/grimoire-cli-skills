@@ -346,8 +346,9 @@ bash scripts/check_shelf.sh --plan <run> > <run>/check_shelf.json
 
 `check_plan.py` reads only. It lists every problem and exits 2 on: no rows, an empty source or
 target, a missing source file, duplicate targets, a target outside a category folder, a variant
-naming no row target and no `of_id`, a variant kind outside `book_variant_kinds`, or a refused
-file extension (the profile's `refused_book_formats`).
+naming no row target and no `of_id`, a variant kind outside `book_variant_kinds`, a refused
+file extension (the profile's `refused_book_formats`), or a `metadata.category` that is not the slug
+of the row's category folder (`apply.py` would otherwise move the file).
 
 `check_shelf.sh` reads the server and writes `disposition`, `book_id` and `diff` into plan.json's
 rows by target (a row that turns `new` drops a stale `book_id` and `diff`), writes `structure`

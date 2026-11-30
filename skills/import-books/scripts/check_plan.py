@@ -7,12 +7,18 @@ Lists every problem, then exits 2; exit 0 and "plan ok: N rows" when clean.
 Refuses: no rows, empty source or target, a missing source file, duplicate targets,
 a target outside a category folder (books/ categories, or the armory's under the armory root),
 a variant naming no row target (unless the row marks an existing shelf parent with variant.of_id),
-a variant kind outside book_variant_kinds, a refused file extension.
+a variant kind outside book_variant_kinds, a refused file extension, a books/ row whose metadata.category is not
+the slug of its category folder (the server would move the file to that category's folder root).
 """
 import argparse, json, os, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "lib"))
 from grimoire_skills import config, shelf  # noqa: E402
+
+# the server's category slug per books/ category folder (grimoire-cli books list --help-full, Categories)
+SLUG = {"Core": "core", "Supplements": "supplement", "Adventures": "adventure", "Character Sheets": "character-sheet",
+        "Maps": "map", "Handouts": "handout", "Homebrew": "homebrew", "Starter Sets": "starter-set",
+        "Magazines": "magazine"}
 
 
 def check(plan, profile):
@@ -39,6 +45,9 @@ def check(plan, profile):
             errs.append(f"bad target {t!r}")
         elif len(parts) < 2 or parts[0] not in cats:
             errs.append(f"{t}: target is not inside a category folder ({', '.join(cats)})")
+        cat = (r.get("metadata") or {}).get("category")
+        if cat and sp.split("/")[0] != armory and parts[0] in SLUG and cat != SLUG[parts[0]]:
+            errs.append(f"{t}: category {cat!r} does not match folder {parts[0]} ({SLUG[parts[0]]!r})")
         ext = os.path.splitext(t)[1].lower()
         if ext in refused:
             errs.append(f"{t}: {ext} is refused by the server")

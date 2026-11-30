@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **`import-books` category check:** `check_plan.py` refuses a books row whose `metadata.category` is not
+  its category folder's slug (`Magazines` → `magazine`); the server moves a book written with another
+  value to that category's folder root.
+- **Layout: a line named like its family** is skipped by the scanner on Grimoire 1.11.0 after its first
+  registration; the conventions now say to give the line its own name.
 - **`import-books` same-build copies:** the survey compares extracted text among files with equal page
   counts, so a copy with stripped metadata (new hash, same book) is caught as a duplicate.
 - **`import-books` OCR scoring:** a high score on a partial row is checked against the source's own score;

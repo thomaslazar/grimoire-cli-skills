@@ -47,4 +47,8 @@ assert_exit 0 python3 "$script" --plan "$t"
 mk "[$(row 'Factions/A.pdf')]" "armory/Starfall Wars/1 EN"
 assert_exit 0 python3 "$script" --plan "$t"
 mk "[$(row 'Factions/A.pdf')]"; refuses "category folder" "armory category on a books system"
+# metadata.category must be the folder's slug
+mk "[$(row Magazines/A.pdf ', "metadata": {"category": "periodical"}')]"; refuses "does not match folder" "category slug off its folder"
+mk "[$(row Magazines/Zine/A.pdf ', "metadata": {"category": "magazine"}')]"
+assert_exit 0 python3 "$script" --plan "$t"
 report

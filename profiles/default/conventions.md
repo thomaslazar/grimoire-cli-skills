@@ -28,14 +28,19 @@ filenames are fixed properly even though a title in metadata would hide an ugly 
 
 - `<Family>/` is optional and carries `.system-family-container`; use it when a family has several
   lines.
-- `<Line>/` carries `.parent-system-container`.
+- `<Line>/` carries `.parent-system-container`. **Never name a line like its family**
+  (`Starfall/Starfall/`): Grimoire 1.11.0 registers it under a disambiguated name, then fails to
+  rename it back on every later scan and skips the whole folder, so new files below it never index.
+  Give the line its own name (`Starfall/Starfall Core/`).
 - Both markers are written by `files folder create --container-kind family|parent`, so the whole tree
   can be built over the API.
 - `<Edition> <LANG>` names the system (`2 EN`, `Revised EN`). Grimoire shows `"<Line> <Edition> <LANG>"`
   and stores the edition verbatim. The setting decides the line; the edition decides the system.
 - `<Category>` is one of the folders `files folder scaffold` creates (see `category_folders` in
   `profile.json`): `Core`, `Supplements`, `Adventures`, `Character Sheets`, `Maps`, `Handouts`,
-  `Homebrew`, `Starter Sets`, `Magazines`. The server's spelling wins.
+  `Homebrew`, `Starter Sets`, `Magazines`. The server's spelling wins. A book's `category` is the
+  folder's slug (`supplement`, `character-sheet`, `starter-set`, `magazine`, …); a write with any other
+  value moves the file to that category's folder root, out of any grouping folder.
 - The category folder sits **exactly one level below** the system folder; deeper is invisible to the
   scanner. Below the category, nesting is free-form and inherits the category.
 - A container cannot hold books. A folder that holds books is a system.
