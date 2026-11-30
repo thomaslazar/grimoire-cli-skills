@@ -114,6 +114,9 @@ Read-only. Record both halves in the run dir.
   `duplicates groups` (each member with `suggested_kind`/`suggested_label`, ready for `link`) and
   `duplicates compare` (2–4 ids; `suggested_parent_id`, `reference_counts`). A pair that is not a
   duplicate is closed with `duplicates dismiss`.
+- **Same-build copies.** A file re-saved with its metadata stripped or rewritten has a new hash but
+  the same book. Among files with equal page counts, compare the extracted text (`pdftotext`); equal
+  text is a duplicate even when the bytes differ. Keep the copy with the fuller metadata.
 - **Grouping.** Group candidate products by folder plus stem, never stem alone: equal basenames in
   different folders are normal, and the folder is the qualifier the flatter target name will need
   (`A4 Print/…` → ` - A4 Print`). Compare names NFC/NFD-insensitively. Folder and archive names
@@ -422,7 +425,8 @@ readable scanner layer. The walkthrough shows them; the user decides which go to
   check that every output is the source of an uploaded row or was left out with a reason.
 
 Score text quality before upload: `python3 scripts/ocr_quality.py [--markers é,è,à,ç] [--words <list>] <dir>…`. See
-*OCR quality* below for reading it.
+*OCR quality* below for reading it. For a partial row, most of the text is the source's own layer: when an
+output scores high, score the source too, and blame the OCR only for the rise.
 
 **Junk text layers.** The survey's `junk` rows go into the handover with a `--redo-ocr` reason, like the
 `none` and `partial` rows. A per-page non-word check can miss a junk layer, because a junk page often has
