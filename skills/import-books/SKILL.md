@@ -647,7 +647,8 @@ python3 scripts/system_meta.py --plan <run>
 
 It resolves the system from the first row's book, sends one `systems update` (`dice` goes as
 `dice_materials`) and copies the cover with `systems cover from-source --source-type book` from
-`cover_book_target`, then writes `system_id` into plan.json. **It overwrites without a diff**, so
+`cover_book_target`, also to each parent and family above it that has no cover yet (a line or family
+without one shows a blank tile), then writes `system_id` into plan.json. **It overwrites without a diff**, so
 run it directly only for a greenfield system. For an existing system, first show `grimoire-cli
 systems get --id <id> --include-books false` values beside `plan.system` and get the user's yes.
 `system_family` is not in its keys: set it with `systems update` directly.

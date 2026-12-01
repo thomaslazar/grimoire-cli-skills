@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`import-books` container covers:** `system_meta.py` copies the cover book to every parent and family
+  above the system that has none yet, so a new line or family no longer shows a blank tile.
 - **Layout: moving a line under a family** hits the same scanner failure as a line named like its
   family; the conventions now say to retire the old system rows by name first, re-apply system
   metadata afterwards, and delete emptied container folders with `--delete-files`.

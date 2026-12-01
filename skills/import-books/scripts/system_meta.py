@@ -6,7 +6,8 @@ usage: system_meta.py --plan DIR|plan.json [--cli PATH]
 plan["system"] may carry name, parent_system, edition, genres, publishers, license, description,
 dice (sent as dice_materials) and cover_book_target (a plan row's target). The system id is
 resolved from the first row's book (`books get`), sent one `systems update`, and the cover is
-copied with `systems cover from-source --source-type book`. The id is written back to plan.json
+copied with `systems cover from-source --source-type book`, also to every parent and family above
+the system that has no cover yet (an existing cover is never replaced). The id is written back to plan.json
 as system_id. Exit 2 without writing when plan.system is absent, no row has a book_id, or the
 cover target is not a plan row with an id; exit 1 when a call fails.
 """
@@ -49,6 +50,18 @@ if __name__ == "__main__":
         rc, _, err = shelf.run(cli, "systems", "cover", "from-source", "--id", sid,
                                "--source-type", "book", "--source-id", ids[cover])
         fails += [f"systems cover: {err.strip()[-300:]}"] if rc else []
+        up = sid
+        for _ in range(4):  # line, family: containers without a cover take the same book
+            _, cur, _ = shelf.run(cli, "systems", "get", "--id", up, "--include-books", "false")
+            up = cur.get("parent_id")
+            if not up:
+                break
+            _, par, _ = shelf.run(cli, "systems", "get", "--id", up, "--include-books", "false")
+            if par.get("has_cover"):
+                continue
+            rc, _, err = shelf.run(cli, "systems", "cover", "from-source", "--id", up,
+                                   "--source-type", "book", "--source-id", ids[cover])
+            fails += [f"systems cover {up}: {err.strip()[-300:]}"] if rc else []
     plan["system_id"] = sid
     json.dump(plan, open(f, "w"), ensure_ascii=False, indent=1)
     print("\n".join(fails) if fails else f"system {sid} updated")
