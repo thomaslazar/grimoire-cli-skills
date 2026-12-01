@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Layout: moving a line under a family** hits the same scanner failure as a line named like its
+  family; the conventions now say to retire the old system rows by name first, re-apply system
+  metadata afterwards, and delete emptied container folders with `--delete-files`.
 - **`import-books` category check:** `check_plan.py` refuses a books row whose `metadata.category` is not
   its category folder's slug (`Magazines` → `magazine`); the server moves a book written with another
   value to that category's folder root.

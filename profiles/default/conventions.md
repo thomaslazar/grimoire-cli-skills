@@ -32,6 +32,14 @@ filenames are fixed properly even though a title in metadata would hide an ugly 
   (`Starfall/Starfall/`): Grimoire 1.11.0 registers it under a disambiguated name, then fails to
   rename it back on every later scan and skips the whole folder, so new files below it never index.
   Give the line its own name (`Starfall/Starfall Core/`).
+- **Moving an existing line under a family keeps its old system rows**, and the old rows hold the names
+  the moved folders need, so the same failure follows (the line and each edition register under
+  disambiguated names and are skipped from then on). Before the move, rename the old rows
+  (`systems update --name "<Line> (retired)"`, the line and each edition), then move and rescan. A row
+  whose metadata was edited is never removed, even with 0 books: retire it by name and clear its
+  `parent_system`. A moved shelf gets a new system row, so write its metadata and cover again.
+- **An emptied container folder keeps its marker file** after a soft `files delete`, and a later scan can
+  register it again. Delete it with `--delete-files` once `files browse` shows it empty.
 - Both markers are written by `files folder create --container-kind family|parent`, so the whole tree
   can be built over the API.
 - `<Edition> <LANG>` names the system (`2 EN`, `Revised EN`). Grimoire shows `"<Line> <Edition> <LANG>"`
