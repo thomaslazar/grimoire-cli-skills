@@ -9,6 +9,8 @@
   registration; the conventions now say to give the line its own name.
 - **`import-books` same-build copies:** the survey compares extracted text among files with equal page
   counts, so a copy with stripped metadata (new hash, same book) is caught as a duplicate.
+- **`import-books` OCR redo of a shelf file:** score the shelf copy before replacing it, and replace only
+  when the score falls.
 - **`import-books` OCR scoring:** a high score on a partial row is checked against the source's own score;
   only the rise is the OCR's.
 - **`import-books` junk text layers:** `ocr_survey.py` marks a text layer `junk` when its garble% is at

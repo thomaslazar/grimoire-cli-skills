@@ -433,6 +433,10 @@ output scores high, score the source too, and blame the OCR only for the rise.
 `none` and `partial` rows. A per-page non-word check can miss a junk layer, because a junk page often has
 few words of four or more letters: compare the dictionary share of the whole file before and after.
 
+**A redo that replaces a shelf file** (`files upload --on-conflict replace`) is scored against the shelf copy
+first: download it (`books file --output`) and run `ocr_quality.py` on both. Replace only when the score falls;
+a defect that touched a few images can leave the text as it was, and then the redo gains nothing.
+
 ## Phase 4: walkthrough (HARD STOP)
 
 Show it in the console. **Do not continue without an explicit "proceed"; showing the table is not
