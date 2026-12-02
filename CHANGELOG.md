@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-02
+
 - **`import-books` container covers:** `system_meta.py` copies the cover book to every parent and family
   above the system that has none yet, so a new line or family no longer shows a blank tile.
 - **Layout: moving a line under a family** hits the same scanner failure as a line named like its
